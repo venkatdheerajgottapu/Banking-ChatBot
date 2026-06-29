@@ -1,0 +1,13 @@
+@echo off
+echo Installing required packages...
+pip install numpy==1.19.2 pandas==0.25.3 Django==2.1.7 scikit-learn==1.0.2 nltk==3.4.5
+echo.
+echo Downloading NLTK Data...
+python -c "import nltk; nltk.download('punkt'); nltk.download('wordnet')"
+echo.
+echo Setting up SQLite database...
+python setup_sqlite.py
+echo.
+echo Starting the Server...
+python manage.py runserver
+pause
